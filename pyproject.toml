@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chaoslake"
+version = "0.1.2"
+description = "Synthetic relational dataset generator with schema-driven chaos controls."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Gourav Shokeen" }]
+keywords = ["synthetic data", "data generation", "faker", "testing", "chaos"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "faker>=28.0.0",
+    "numpy>=1.26.0",
+    "polars>=1.0.0",
+    "pydantic>=2.8.0",
+    "pyyaml>=6.0.1",
+    "rich>=13.7.0",
+    "scipy>=1.13.0",
+    "typer>=0.12.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/gouravshokeen/chaoslake"
+"Bug Tracker" = "https://github.com/gouravshokeen/chaoslake/issues"
+
+[project.optional-dependencies]
+dev = [
+    "duckdb>=1.1.0",
+    "pytest>=8.0.0",
+    "sqlalchemy>=2.0.0",
+]
+
+[project.scripts]
+chaoslake = "chaoslake.cli:app"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["chaoslake*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

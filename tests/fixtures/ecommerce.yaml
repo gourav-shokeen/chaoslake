@@ -1,0 +1,31 @@
+tables:
+  - name: customers
+    rows: 100
+    columns:
+      - name: customer_id
+        type: integer
+        primary_key: true
+      - name: customer_name
+        type: name
+      - name: customer_email
+        type: email
+        unique: true
+      - name: signup_date
+        type: datetime
+        range: ["2024-01-01T00:00:00", "2024-12-31T23:59:59"]
+  - name: orders
+    rows: 250
+    columns:
+      - name: order_id
+        type: integer
+        primary_key: true
+      - name: customer_id
+        type: foreign_key
+        references: customers.customer_id
+      - name: order_date
+        type: datetime
+        range: ["2024-01-01T00:00:00", "2024-12-31T23:59:59"]
+      - name: amount
+        type: float
+        range: [10, 500]
+        distribution: lognormal

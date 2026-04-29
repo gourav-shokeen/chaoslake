@@ -1,0 +1,42 @@
+tables:
+  - name: customers
+    rows: 50
+    columns:
+      - name: customer_id
+        type: integer
+        primary_key: true
+      - name: customer_name
+        type: name
+      - name: customer_email
+        type: email
+      - name: signup_date
+        type: datetime
+        range: ["2024-01-01T00:00:00", "2024-12-31T23:59:59"]
+  - name: orders
+    rows: 100
+    chaos:
+      null_probability: 0.2
+      duplicate_probability: 0.15
+      drift:
+        field: amount
+        distribution: normal(250,20)
+        start_after_row: 60
+      format_inconsistency:
+        fields: [order_date]
+        style: mixed_us_dates
+    columns:
+      - name: order_id
+        type: integer
+        primary_key: true
+      - name: customer_id
+        type: foreign_key
+        references: customers.customer_id
+      - name: order_date
+        type: datetime
+        range: ["2024-01-01T00:00:00", "2024-12-31T23:59:59"]
+      - name: amount
+        type: float
+        range: [10, 100]
+        distribution: normal(50,5)
+      - name: note
+        type: string
