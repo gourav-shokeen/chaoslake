@@ -335,7 +335,7 @@ chaoslake bench
 
 ```bash
 # Clone and set up
-git clone https://github.com/gouravshokeen/chaoslake.git
+git clone https://github.com/gourav-shokeen/chaoslake.git
 cd chaoslake
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
@@ -350,4 +350,4 @@ Please open an issue before submitting large PRs.
 
 ## License
 
-MIT © [Gourav Shokeen](https://github.com/gouravshokeen)
+MIT © [Gourav Shokeen](https://github.com/gourav-shokeen)
